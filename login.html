@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Elite Events</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --gold:#f5c518;
+  --dark:#07080f;
+  --dark2:#0f1120;
+  --card:#1a1e32;
+  --accent:#6c63ff;
+  --text:#e2e8f0;
+  --muted:#8892a4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--dark);
+  min-height:100vh;
+  display:flex;
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* LEFT PANEL */
+.left{
+  width:50%;
+  position:relative;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  padding:50px;
+}
+.left-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,rgba(108,99,255,.3),rgba(245,197,24,.15)),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=900') center/cover;
+  filter:brightness(.45);
+}
+.left-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right, rgba(7,8,15,.6) 0%, transparent 100%);
+}
+.left-top,.left-bottom{position:relative;z-index:2;}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:900;
+  background:linear-gradient(90deg,var(--gold),#fff);
+  -webkit-background-clip:text;color:transparent;
+}
+.logo span{color:var(--gold);}
+.left-mid{
+  position:relative;z-index:2;
+  max-width:400px;
+}
+.left-mid h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,3.5vw,48px);
+  line-height:1.15;
+  background:linear-gradient(135deg,#fff,var(--gold));
+  -webkit-background-clip:text;color:transparent;
+  margin-bottom:16px;
+}
+.left-mid p{color:rgba(255,255,255,.65);font-size:16px;line-height:1.75;}
+.event-cards{display:flex;flex-direction:column;gap:12px;margin-top:30px;}
+.mini-card{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:12px 18px;
+  animation:slideIn .5s ease both;
+}
+.mini-card:nth-child(2){animation-delay:.1s;}
+.mini-card:nth-child(3){animation-delay:.2s;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px);}to{opacity:1;transform:none;}}
+.mini-icon{width:36px;height:36px;border-radius:10px;background:rgba(245,197,24,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:15px;}
+.mini-text{font-size:13px;color:rgba(255,255,255,.8);}
+.mini-text strong{display:block;font-weight:600;color:white;margin-bottom:1px;}
+
+/* RIGHT PANEL */
+.right{
+  width:50%;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px;
+  background:var(--dark2);
+  position:relative;
+  overflow:hidden;
+}
+.right::before{
+  content:"";position:absolute;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(108,99,255,.08),transparent);
+  top:-100px;right:-100px;
+}
+.right::after{
+  content:"";position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,197,24,.06),transparent);
+  bottom:-80px;left:-80px;
+}
+.form-wrapper{
+  width:100%;max-width:400px;position:relative;z-index:2;
+}
+
+/* TABS */
+.tabs{
+  display:flex;background:rgba(255,255,255,.04);
+  border-radius:14px;padding:5px;margin-bottom:36px;
+  border:1px solid rgba(255,255,255,.07);
+}
+.tab-btn{
+  flex:1;padding:11px;border:none;background:transparent;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;
+  color:var(--muted);cursor:pointer;border-radius:10px;transition:.3s;
+}
+.tab-btn.active{background:var(--gold);color:#000;}
+
+.form-title{margin-bottom:28px;}
+.form-title h2{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;margin-bottom:6px;
+}
+.form-title p{font-size:14px;color:var(--muted);}
+
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:8px;}
+.input-wrap{position:relative;}
+.input-wrap i{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:14px;pointer-events:none;transition:.3s;
+}
+.input-wrap input{
+  width:100%;padding:14px 16px 14px 44px;
+  background:rgba(255,255,255,.05);
+  border:1.5px solid rgba(255,255,255,.1);
+  border-radius:12px;color:white;font-size:14px;
+  font-family:'DM Sans',sans-serif;outline:none;transition:.3s;
+}
+.input-wrap input:focus{border-color:var(--gold);background:rgba(245,197,24,.04);}
+.input-wrap input:focus + i,.input-wrap:focus-within i{color:var(--gold);}
+.input-wrap .toggle-pass{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);cursor:pointer;font-size:14px;pointer-events:all;transition:.3s;
+}
+.input-wrap .toggle-pass:hover{color:var(--gold);}
+
+.error-msg{
+  font-size:12px;color:#f87171;margin-top:6px;display:none;
+}
+.error-msg.show{display:block;}
+
+.strength-bar{
+  height:4px;border-radius:2px;background:rgba(255,255,255,.08);
+  margin-top:8px;overflow:hidden;
+}
+.strength-fill{height:100%;width:0;border-radius:2px;transition:.4s;}
+
+.forgot{text-align:right;margin-top:-10px;margin-bottom:18px;}
+.forgot a{font-size:13px;color:var(--muted);text-decoration:none;transition:.3s;}
+.forgot a:hover{color:var(--gold);}
+
+.submit-btn{
+  width:100%;padding:15px;border:none;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold),#e6ac00);
+  color:#000;font-weight:700;font-size:15px;
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+  transition:.35s;letter-spacing:.3px;
+  position:relative;overflow:hidden;
+}
+.submit-btn::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+  opacity:0;transition:.3s;
+}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(245,197,24,.35);}
+.submit-btn:hover::after{opacity:1;}
+
+.divider{
+  display:flex;align-items:center;gap:14px;margin:24px 0;
+  color:var(--muted);font-size:13px;
+}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08);}
+
+.social-login{display:flex;gap:12px;}
+.social-btn{
+  flex:1;padding:12px;border:1.5px solid rgba(255,255,255,.1);
+  border-radius:12px;background:transparent;color:var(--text);
+  font-size:13px;font-weight:500;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:.3s;
+}
+.social-btn:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04);}
+.social-btn i{font-size:16px;}
+.fa-google{color:#ea4335;}
+.fa-facebook{color:#1877f2;}
+
+.switch-text{
+  text-align:center;margin-top:24px;
+  font-size:14px;color:var(--muted);
+}
+.switch-text a{color:var(--gold);text-decoration:none;font-weight:600;}
+
+/* TOAST */
+.toast{
+  position:fixed;top:24px;right:24px;z-index:9999;
+  background:var(--card);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:16px 20px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+  transform:translateX(120%);transition:.4s cubic-bezier(.23,1,.32,1);
+  min-width:280px;
+}
+.toast.show{transform:none;}
+.toast-icon{font-size:20px;}
+.toast-msg{font-size:14px;font-weight:500;}
+
+/* FORM ANIM */
+.form-section{display:none;}
+.form-section.active{display:block;animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+@media(max-width:768px){
+  body{flex-direction:column;overflow:auto;}
+  .left{width:100%;min-height:42vh;padding:30px;}
+  .right{width:100%;padding:30px 24px 50px;}
+  .event-cards{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT -->
+<div class="left">
+  <div class="left-bg"></div>
+  <div class="left-overlay"></div>
+  <div class="left-top">
+    <div class="logo">Elite<span>.</span>Events</div>
+  </div>
+  <div class="left-mid">
+    <h2>Your Events,<br>Perfectly Managed</h2>
+    <p>Log in to access your event dashboard, manage bookings, and plan extraordinary experiences.</p>
+    <div class="event-cards">
+      <div class="mini-card">
+        <div class="mini-icon"><i class="fa fa-ring"></i></div>
+        <div class="mini-text"><strong>Weddings</strong>From ₹1,20,000</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-icon"><i class="fa fa-briefcase"></i></div>
+        <div class="mini-text"><strong>Corporate Events</strong>From ₹80,000</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-icon"><i class="fa fa-music"></i></div>
+        <div class="mini-text"><strong>Concerts & Live Shows</strong>From ₹2,50,000</div>
+      </div>
+    </div>
+  </div>
+  <div class="left-bottom">
+    <p style="font-size:13px;color:rgba(255,255,255,.35);">© 2026 Elite Events · Mumbai, India</p>
+  </div>
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+  <div class="form-wrapper">
+    <div class="tabs">
+      <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form-section active" id="loginSection">
+      <div class="form-title">
+        <h2>Welcome back 👋</h2>
+        <p>Sign in to manage your events and bookings.</p>
+      </div>
+
+      <div class="field">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <i class="fa fa-envelope"></i>
+          <input type="email" id="loginEmail" placeholder="you@email.com" oninput="clearErr('loginEmailErr')">
+        </div>
+        <div class="error-msg" id="loginEmailErr">Please enter a valid email.</div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="loginPass" placeholder="Enter your password" oninput="clearErr('loginPassErr')">
+          <i class="fa fa-eye toggle-pass" onclick="togglePass('loginPass',this)"></i>
+        </div>
+        <div class="error-msg" id="loginPassErr">Password must be at least 6 characters.</div>
+      </div>
+      <div class="forgot"><a href="#">Forgot password?</a></div>
+      <button class="submit-btn" onclick="handleLogin()">Sign In <i class="fa fa-arrow-right" style="margin-left:8px;"></i></button>
+
+      <div class="divider">or continue with</div>
+      <div class="social-login">
+        <button class="social-btn" onclick="socialLogin('Google')"><i class="fab fa-google"></i> Google</button>
+        <button class="social-btn" onclick="socialLogin('Facebook')"><i class="fab fa-facebook"></i> Facebook</button>
+      </div>
+      <div class="switch-text">Don't have an account? <a href="#" onclick="switchTab('signup')">Sign up free</a></div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="form-section" id="signupSection">
+      <div class="form-title">
+        <h2>Create account ✨</h2>
+        <p>Join Elite Events and start planning extraordinary experiences.</p>
+      </div>
+
+      <div class="field">
+        <label>Full Name</label>
+        <div class="input-wrap">
+          <i class="fa fa-user"></i>
+          <input type="text" id="sigName" placeholder="Your full name" oninput="clearErr('sigNameErr')">
+        </div>
+        <div class="error-msg" id="sigNameErr">Name is required.</div>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <i class="fa fa-envelope"></i>
+          <input type="email" id="sigEmail" placeholder="you@email.com" oninput="clearErr('sigEmailErr')">
+        </div>
+        <div class="error-msg" id="sigEmailErr">Please enter a valid email.</div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="sigPass" placeholder="Create a strong password" oninput="checkStrength();clearErr('sigPassErr')">
+          <i class="fa fa-eye toggle-pass" onclick="togglePass('sigPass',this)"></i>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="error-msg" id="sigPassErr">Password must be at least 6 characters.</div>
+      </div>
+      <div class="field">
+        <label>Confirm Password</label>
+        <div class="input-wrap">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="sigConfirm" placeholder="Repeat your password" oninput="clearErr('sigConfirmErr')">
+          <i class="fa fa-eye toggle-pass" onclick="togglePass('sigConfirm',this)"></i>
+        </div>
+        <div class="error-msg" id="sigConfirmErr">Passwords do not match.</div>
+      </div>
+      <button class="submit-btn" onclick="handleSignup()">Create Account <i class="fa fa-arrow-right" style="margin-left:8px;"></i></button>
+
+      <div class="divider">or sign up with</div>
+      <div class="social-login">
+        <button class="social-btn" onclick="socialLogin('Google')"><i class="fab fa-google"></i> Google</button>
+        <button class="social-btn" onclick="socialLogin('Facebook')"><i class="fab fa-facebook"></i> Facebook</button>
+      </div>
+      <div class="switch-text">Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon"></span>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<script>
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.form-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(tab+'Tab').classList.add('active');
+  document.getElementById(tab+'Section').classList.add('active');
+}
+
+function togglePass(id,icon){
+  const inp=document.getElementById(id);
+  if(inp.type==='password'){inp.type='text';icon.classList.replace('fa-eye','fa-eye-slash');}
+  else{inp.type='password';icon.classList.replace('fa-eye-slash','fa-eye');}
+}
+
+function showErr(id){document.getElementById(id).classList.add('show');}
+function clearErr(id){document.getElementById(id).classList.remove('show');}
+
+function showToast(icon,msg,color='#4ade80'){
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastMsg').style.color=color;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function isValidEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+
+function checkStrength(){
+  const p=document.getElementById('sigPass').value;
+  const fill=document.getElementById('strengthFill');
+  let score=0;
+  if(p.length>=6)score++;
+  if(p.length>=10)score++;
+  if(/[A-Z]/.test(p))score++;
+  if(/[0-9]/.test(p))score++;
+  if(/[^A-Za-z0-9]/.test(p))score++;
+  const colors=['#f87171','#fb923c','#fbbf24','#4ade80','#22d3ee'];
+  fill.style.width=(score*20)+'%';
+  fill.style.background=colors[score-1]||'#f87171';
+}
+
+function handleLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value.trim();
+  let valid=true;
+  if(!isValidEmail(email)){showErr('loginEmailErr');valid=false;}
+  if(pass.length<6){showErr('loginPassErr');valid=false;}
+  if(!valid)return;
+  // Save session to localStorage as JSON
+  const session={email,loginTime:new Date().toISOString(),token:'tok_'+Math.random().toString(36).slice(2)};
+  localStorage.setItem('eliteSession',JSON.stringify(session));
+  showToast('✓','Login successful! Redirecting...','#4ade80');
+  setTimeout(()=>window.location.href='index.html',1600);
+}
+
+function handleSignup(){
+  const name=document.getElementById('sigName').value.trim();
+  const email=document.getElementById('sigEmail').value.trim();
+  const pass=document.getElementById('sigPass').value.trim();
+  const confirm=document.getElementById('sigConfirm').value.trim();
+  let valid=true;
+  if(!name){showErr('sigNameErr');valid=false;}
+  if(!isValidEmail(email)){showErr('sigEmailErr');valid=false;}
+  if(pass.length<6){showErr('sigPassErr');valid=false;}
+  if(pass!==confirm){showErr('sigConfirmErr');valid=false;}
+  if(!valid)return;
+  // Store user as JSON in localStorage
+  const users=JSON.parse(localStorage.getItem('eliteUsers')||'[]');
+  const newUser={id:Date.now(),name,email,createdAt:new Date().toISOString()};
+  users.push(newUser);
+  localStorage.setItem('eliteUsers',JSON.stringify(users));
+  showToast('🎉','Account created! Please sign in.','#4ade80');
+  setTimeout(()=>switchTab('login'),1800);
+}
+
+function socialLogin(provider){
+  showToast('⚡',provider+' login coming soon!','#f5c518');
+}
+</script>
+</body>
+</html>
